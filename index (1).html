@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RACE</title>
+<meta name="description" content="Landing page for a political-satire deck-building board game with area control. Shows the round phases, the five factions, how districts, votes and overthrows work, and the popularity track. Styled like a declassified government file with redaction bars and a red stamp. Also known as a board game website or Kickstarter landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Special+Elite&display=swap">
+<style>
+:root{
+  --paper:#E9EBEA; --paper-2:#DADEDD; --card:#F7F8F7; --ink:#16181B;
+  --muted:#3B4249; --muted-2:#444B53; --accent:#B02A22; --on-ink:#C9CED2;
+  --line:#6B7480; --pos:#8A929B;
+  --display:'Special Elite','Courier New',monospace;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding-top:88px;padding-bottom:88px;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.topbar{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+.topbar-inner{max-width:1160px;margin:0 auto;padding:24px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink)}
+.wordmark{font-family:var(--display);font-size:22px}
+.tagline{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
+h1,h2{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(56px,10vw,120px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,48px);line-height:1.1;text-wrap:balance}
+p{margin:0}
+.hero{padding-top:72px;padding-bottom:88px}
+.hero .wrap{flex-direction:row;flex-wrap:wrap;align-items:center;gap:56px}
+.hero-copy{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.lead{font-size:22px;line-height:1.5;max-width:34em;text-wrap:pretty}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;font-size:16px;font-weight:600;text-decoration:none;border-radius:2px}
+.btn-solid{background:var(--accent);color:#fff}
+.btn-line{border:1px solid var(--ink);color:var(--ink)}
+.hero-art{flex:1 1 340px;min-width:0;display:flex;justify-content:center}
+.dossier{position:relative;width:100%;max-width:460px;background:var(--card);border:1px solid var(--ink);padding:40px 32px 32px;transform:rotate(-1.5deg);display:flex;flex-direction:column;gap:20px}
+.stamp{position:absolute;top:16px;right:16px;border:2px solid var(--accent);color:var(--accent);font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.14em;padding:4px 10px;transform:rotate(4deg)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+.note{font-size:16px;line-height:1.5;color:var(--muted-2)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bars div{height:14px;background:var(--ink)}
+.intro{display:flex;flex-direction:column;gap:12px;max-width:40em}
+.intro p{font-size:18px;line-height:1.55;color:var(--muted)}
+.cards{display:flex;flex-wrap:wrap;gap:16px}
+.card{flex:1 1 240px;min-width:0;background:var(--card);border:1px solid var(--ink);padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .num{font-family:var(--display);font-size:40px;line-height:1;color:var(--accent)}
+.card .name{font-size:20px;font-weight:600}
+.card .txt{font-size:16px;line-height:1.5;color:var(--muted)}
+.faction{flex-basis:210px;gap:14px}
+.faction .fname{font-family:var(--display);font-size:28px;line-height:1.1}
+.faction .res{font-size:17px;font-weight:600;color:var(--accent)}
+.faction .resbox{display:flex;flex-direction:column;gap:4px}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .wrap{gap:56px}
+.split{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.split>*{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.dark .lede{font-family:var(--display);font-size:22px;color:var(--on-ink)}
+.rule{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px}
+.rule .name{font-size:20px;font-weight:600}
+.rule .txt{font-size:16px;line-height:1.5;color:var(--on-ink)}
+.trackhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.trackhead .name{font-size:20px;font-weight:600}
+.trackhead .txt{font-size:16px;color:var(--on-ink)}
+.track{display:flex;gap:3px}
+.cell{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cell i{display:block;width:100%;height:44px;background:var(--pos)}
+.cell.neg i{background:var(--accent)}
+.cell.zero i{background:var(--paper)}
+.cell span{font-family:var(--mono);font-size:12px;min-height:16px;color:var(--on-ink);white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;gap:16px}
+.fact{flex:1 1 220px;min-width:0;border:1px solid var(--ink);padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.fact b{font-family:var(--display);font-weight:400;font-size:26px}
+.about{font-size:18px;line-height:1.55;max-width:40em;color:var(--muted)}
+.signup{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.signup .hint{font-family:var(--mono);font-size:14px;color:var(--muted-2)}
+.foot{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+.foot-inner{max-width:1160px;margin:0 auto;padding:28px 0 40px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted-2)}
+.foot-inner .wordmark{font-size:18px;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.btn{transition:opacity .15s}.btn:hover{opacity:.88}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="wordmark">Deep State</div>
+<div class="tagline">A deck-building game of area control and political satire</div>
+</div>
+</header>
+
+<main>
+<section class="band hero">
+<div class="wrap">
+<div class="hero-copy">
+<h1>RACE</h1>
+<p class="lead">Five factions fight over three districts. Build your deck, win the vote, build a corporate empire or overthrow the election. First to 10 victory points runs the government.</p>
+<div class="btns">
+<a class="btn btn-solid" href="#factions">Meet the five factions</a>
+<a class="btn btn-line" href="#round">How a round works</a>
+</div>
+</div>
+<div class="hero-art">
+<div class="dossier">
+<div class="stamp">CLASSIFIED</div>
+<div class="label">District policy, example</div>
+<p class="note">Policies Change Districts every turn</p>
+<div class="bars" aria-hidden="true"><div style="width:92%"></div><div style="width:74%"></div><div style="width:83%"></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="round" style="background:var(--paper-2)">
+<div class="wrap">
+<div class="intro">
+<h2>A round, start to finish</h2>
+<p>Seven phases, played in this order. These are the rules from the current playtest build, and they still move.</p>
+</div>
+<div class="cards">
+<div class="card"><div class="num">1</div><div class="name">Upkeep</div><div class="txt">Draw five cards. Every corporation die ticks up by one.</div></div>
+<div class="card"><div class="num">2</div><div class="name">Lay</div><div class="txt">Place cards face down in the districts, plus one Classified card. The Classified zone holds two and persists.</div></div>
+<div class="card"><div class="num">3</div><div class="name">Reveal</div><div class="txt">Flip your cards and pay their popularity costs.</div></div>
+<div class="card"><div class="num">4</div><div class="name">Activate</div><div class="txt">Abilities resolve, President first.</div></div>
+<div class="card"><div class="num">5</div><div class="name">Election</div><div class="txt">Districts go to whoever has the most Attack. Check for an overthrow, otherwise cast votes.</div></div>
+<div class="card"><div class="num">6</div><div class="name">Clean up</div><div class="txt">Discard everything that is not Entrenched. Cards left in hand discard for $1 each.</div></div>
+<div class="card"><div class="num">7</div><div class="name">Buy</div><div class="txt">Each player buys cards from the shop one at a time, starting clockwise from the President.</div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="factions">
+<div class="wrap">
+<div class="intro">
+<h2>Five factions, five ways to win a district</h2>
+<p>Each faction cares most about one resource and plays the three districts differently. Every one of them has a way to work with every other.</p>
+</div>
+<div class="cards">
+<div class="card faction"><div class="fname">Progressive</div><div class="resbox"><div class="label">Resource</div><div class="res">Popularity</div></div><div class="txt">Pack a district with Progressives and hand Activates out to the rest of your team.</div></div>
+<div class="card faction"><div class="fname">Fascist</div><div class="resbox"><div class="label">Resource</div><div class="res">Attack</div></div><div class="txt">Control districts, purge and kill. Force needs popularity behind it before it turns into votes.</div></div>
+<div class="card faction"><div class="fname">Foreigner</div><div class="resbox"><div class="label">Resource</div><div class="res">The discard pile</div></div><div class="txt">Discard, self-kill and buy effects. AI cards are Foreigners and turn up across the other factions.</div></div>
+<div class="card faction"><div class="fname">Corporate</div><div class="resbox"><div class="label">Resource</div><div class="res">Money</div></div><div class="txt">Build corporations, spend money on abilities and cash the dice in for whatever the district pays.</div></div>
+<div class="card faction"><div class="fname">Conspiracy</div><div class="resbox"><div class="label">Resource</div><div class="res">Classified cards</div></div><div class="txt">Hide cards, shuffle them between zones and keep exactly three units in a district.</div></div>
+</div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+<div class="split">
+<div>
+<h2>Three districts. One election.</h2>
+<p class="lede">The player with the most Attack in a district controls it. A tie means nobody does.</p>
+</div>
+<div>
+<div class="rule"><div class="name">Win the presidency</div><div class="txt">The player who commits the most votes becomes President, gains 2 VP and draws 2 policies.</div></div>
+<div class="rule"><div class="name">Or go local</div><div class="txt">Spend 2 votes in a district you control to enact a local policy and score 1 VP and draws 2 policies.</div></div>
+<div class="rule"><div class="name">Or overthrow</div><div class="txt">Control two more districts than any single opponent and you overthrow the election. No votes are counted</div></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="trackhead"><div class="name">The popularity track</div><div class="txt">-10 you can no longer pick up votes.</div></div>
+<div class="track" role="img" aria-label="Popularity track from -10 to +10">
+<div class="cell neg"><i></i><span>-10</span></div>
+<div class="cell neg"><i></i><span></span></div>
+<div class="cell neg"><i></i><span></span></div>
+<div class="cell neg"><i></i><span></span></div>
+<div class="cell neg"><i></i><span></span></div>
+<div class="cell neg"><i></i><span>-5</span></div>
+<div class="cell neg"><i></i><span></span></div>
+<div class="cell neg"><i></i><span></span></div>
+<div class="cell neg"><i></i><span></span></div>
+<div class="cell neg"><i></i><span></span></div>
+<div class="cell zero"><i></i><span>0</span></div>
+<div class="cell"><i></i><span></span></div>
+<div class="cell"><i></i><span></span></div>
+<div class="cell"><i></i><span></span></div>
+<div class="cell"><i></i><span></span></div>
+<div class="cell"><i></i><span>+5</span></div>
+<div class="cell"><i></i><span></span></div>
+<div class="cell"><i></i><span></span></div>
+<div class="cell"><i></i><span></span></div>
+<div class="cell"><i></i><span></span></div>
+<div class="cell"><i></i><span>+10</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Coming from the Kickstarter</h2>
+<div class="facts">
+<div class="fact"><div class="label">Players</div><b>[PLAYER COUNT]</b></div>
+<div class="fact"><div class="label">Play time</div><b>[PLAY TIME]</b></div>
+<div class="fact"><div class="label">Price</div><b>[PRICE]</b></div>
+<div class="fact"><div class="label">Launch</div><b>[LAUNCH DATE]</b></div>
+</div>
+<p class="about">Deep State is designed by one person and self-published. It has been in development for about two years and has gone through playtests on Tabletop Simulator.</p>
+<div class="signup">
+<div class="btn btn-solid">Get notified at launch</div>
+<div class="hint">[Link this button to your signup page]</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="foot-inner">
+<div class="wordmark">Deep State</div>
+<div>Satire. Any resemblance to a functioning government is coincidental.</div>
+</div>
+</footer>
+</body>
+</html>
